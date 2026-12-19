@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hubungkan WarungKu</title>
+<style>
+  :root { --green: #176648; --ink: #18241d; --muted: #68736d; --line: #dfe6e1; --bg: #f7f8f6; --err: #b3261e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; padding: 28px 20px; background: var(--bg); color: var(--ink);
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .logo { font-size: 30px; font-weight: 800; margin: 18px 0 4px; }
+  .logo span { color: var(--green); }
+  .sub { margin: 0 0 24px; color: var(--muted); }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  label { display: block; margin: 14px 0 6px; font-weight: 700; font-size: 14px; }
+  input { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 14px; font-size: 17px; background: #fcfcfb; }
+  input:focus { outline: 2px solid var(--green); }
+  button { width: 100%; margin-top: 16px; padding: 15px; border: 0; border-radius: 14px; background: var(--green);
+           color: #fff; font-size: 17px; font-weight: 800; }
+  button:disabled { opacity: .6; }
+  .msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.4; display: none; }
+  .msg.show { display: block; }
+  .msg.error { background: #fde8e6; color: var(--err); }
+  .msg.info { background: #eef4f0; color: var(--green); }
+  ul { margin: 18px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+</style>
+</head>
+<body>
+  <div class="logo">Warung<span>Ku</span></div>
+  <p class="sub">Kasir sederhana untuk warung keluarga</p>
+
+  <div class="card">
+    <h1>Hubungkan ke server</h1>
+    <p class="sub" style="margin:0">Masukkan alamat server WarungKu di laptop kios.</p>
+    <label for="server">Alamat server</label>
+    <input id="server" type="text" inputmode="url" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="192.168.1.10:8000">
+    <button id="go" type="button">Sambungkan</button>
+    <div id="msg" class="msg" role="alert"></div>
+    <ul>
+      <li>Aplikasi WarungKu di laptop harus sedang terbuka.</li>
+      <li>HP dan laptop harus memakai WiFi yang sama.</li>
+      <li>Alamat server tampil di Beranda aplikasi laptop, pada kartu "Hubungkan HP".</li>
+    </ul>
+  </div>
+
+<script>
+  var bridge = window.WarungKuAndroid;
+  var input = document.getElementById("server");
+  var button = document.getElementById("go");
+  var msg = document.getElementById("msg");
+
+  function show(text, kind) { msg.textContent = text; msg.className = "msg show " + (kind || "error"); }
+  function busy(on) { button.disabled = on; button.textContent = on ? "Memeriksa..." : "Sambungkan"; }
+
+  // Dipanggil oleh aplikasi Android setelah memeriksa alamat (hanya dipanggil jika gagal; jika berhasil halaman langsung pindah).
+  window.onConnectResult = function (ok, message) { busy(false); if (!ok) show(message, "error"); };
+
+  var params = new URLSearchParams(location.search);
+  input.value = params.get("saved") || (bridge ? bridge.getServer() : "") || "";
+  if (params.get("error")) show(params.get("error"), "error");
+  if (!bridge) show("Halaman ini hanya berfungsi di dalam aplikasi WarungKu untuk HP.", "info");
+
+  function submit() {
+    var value = input.value.trim();
+    if (!value) { show("Isi alamat server dulu.", "error"); return; }
+    if (!bridge) { show("Halaman ini hanya berfungsi di dalam aplikasi WarungKu untuk HP.", "info"); return; }
+    msg.className = "msg";
+    busy(true);
+    bridge.connect(value);
+  }
+  button.addEventListener("click", submit);
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+</script>
+</body>
+</html>

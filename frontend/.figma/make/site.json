@@ -1,0 +1,10 @@
+{
+  "description": "Aplikasi kasir dan manajemen warung untuk mengelola penjualan, stok, kasbon, pengeluaran, dan laporan dengan mudah dalam satu tempat.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
