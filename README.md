@@ -5,7 +5,6 @@
 |---|---|
 | Video demo aplikasi | (isi setelah video diunggah) |
 | Video demo pemasangan | (isi setelah video diunggah) |
-| Papan Trello (publik) | (isi dengan tautan board Trello) |
 | Installer Windows (.exe) dan aplikasi HP (.apk) | Halaman **Releases** di repository ini |
 | Alur aplikasi per role (PDF dan galeri) | [`docs/Flow-Aplikasi-WarungKu.pdf`](docs/Flow-Aplikasi-WarungKu.pdf), [`docs/flow/`](docs/flow/README.md) |
 
