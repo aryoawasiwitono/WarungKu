@@ -1,6 +1,3 @@
-# Membangun APK WarungKu di server GitHub (tidak perlu memasang Android Studio di laptop).
-# Cara pakai: push proyek ke GitHub, lalu buka tab "Actions" > "Build APK" > "Run workflow".
-# Setelah hijau, unduh file WarungKu-APK dari bagian "Artifacts" di halaman hasil build.
 name: Build APK
 
 on:
@@ -21,10 +18,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      # Server GitHub sudah membawa Android SDK sendiri, jadi tidak perlu dipasang lagi.
+      - name: Periksa Android SDK bawaan
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
 
-      - name: Pasang komponen Android SDK
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Setujui lisensi Android SDK
+        run: yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
       - uses: gradle/actions/setup-gradle@v4
         with:
