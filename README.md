@@ -3,8 +3,7 @@
 ## Tautan penting
 | Item | Tautan |
 |---|---|
-| Video demo aplikasi | (isi setelah video diunggah) |
-| Video demo pemasangan | (isi setelah video diunggah) |
+| Video demo pemasangan | https://youtu.be/tU8tsxSTCkQ |
 | Installer Windows (.exe) | Halaman **Releases** di repository ini |
 | Alur aplikasi per role (PDF dan galeri) | [`docs/Flow-Aplikasi-WarungKu.pdf`](docs/Flow-Aplikasi-WarungKu.pdf), [`docs/flow/`](docs/flow/README.md) |
 
