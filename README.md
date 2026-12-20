@@ -5,7 +5,7 @@
 |---|---|
 | Video demo aplikasi | (isi setelah video diunggah) |
 | Video demo pemasangan | (isi setelah video diunggah) |
-| Installer Windows (.exe) dan aplikasi HP (.apk) | Halaman **Releases** di repository ini |
+| Installer Windows (.exe) | Halaman **Releases** di repository ini |
 | Alur aplikasi per role (PDF dan galeri) | [`docs/Flow-Aplikasi-WarungKu.pdf`](docs/Flow-Aplikasi-WarungKu.pdf), [`docs/flow/`](docs/flow/README.md) |
 
 ## Cuplikan alur
@@ -47,7 +47,7 @@ Klik dua kali `build-windows.bat` (4 langkah: tampilan, backend, paket Electron,
 Laptop kasir tidak perlu Python atau Node.js. Data aplikasi terpasang ada di `%APPDATA%\WarungKu\warungku.db` (salin file ini untuk backup).
 
 ## Aplikasi HP (APK)
-APK adalah aplikasi HP yang terhubung ke server WarungKu di laptop lewat WiFi kios (satu database untuk pemilik dan kasir). Cara membuat dan memasangnya ada di `android/README.md`.
+Aplikasi HP (Android) sedang dalam pengembangan dan akan dirilis menyusul.
 
 ## Tes otomatis
 `python backend/test_api.py` menjalankan 64 tes: satu atau lebih per Acceptance Criteria US-01 sampai US-14, ditambah migrasi database dan keamanan penyajian file.
